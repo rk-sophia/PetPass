@@ -24,9 +24,9 @@
             android:id="@+id/spnEspecie"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="24dp"
             android:background="@color/off_white"
-            android:paddingTop="50dp" />
+            android:paddingHorizontal="12dp" />
 
         <EditText
             android:id="@+id/edtEspecieOutro"
@@ -94,14 +94,13 @@
             android:layout_height="50dp"
             android:layout_marginBottom="24dp"
             android:background="@color/off_white"
-            android:paddingTop="50dp" />
+            android:paddingHorizontal="12dp" />
 
         <Button
             android:id="@+id/btnSalvarPet"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:backgroundTint="@color/roxo_neon"
-            android:paddingTop="50dp"
             android:text="SALVAR PET E CONTINUAR"
             android:textColor="@color/branco_suave"
             android:textStyle="bold" />

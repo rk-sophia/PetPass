@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-feature
         android:name="android.hardware.camera"
@@ -11,12 +12,19 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
+
         android:allowBackup="true"
         android:icon="@drawable/favcon"
         android:label="PetPass"
         android:roundIcon="@drawable/favcon"
         android:supportsRtl="true"
         android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
+
+        <activity
+            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+            tools:replace="android:screenOrientation"
+            android:screenOrientation="portrait"
+            android:stateNotNeeded="true" />
 
         <activity
             android:name=".LoginActivity"

@@ -77,7 +77,6 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:backgroundTint="@color/roxo_neon"
-            android:paddingTop="50dp"
             android:text="CADASTRAR E VALIDAR E-MAIL"
             android:textColor="@color/branco_suave"
             android:textStyle="bold" />
