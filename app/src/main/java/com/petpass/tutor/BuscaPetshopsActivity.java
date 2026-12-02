@@ -116,8 +116,17 @@ public class BuscaPetshopsActivity extends AppCompatActivity {
             String exigido = loja.getPlanoMinimoExigido() != null ? loja.getPlanoMinimoExigido() : "SILVER";
 
             holder.txtNome.setText(loja.getNome());
-            holder.txtEndereco.setText(loja.getEndereco());
+            holder.txtEndereco.setText("📍 " + loja.getEndereco() + " (Ver no Maps)");
             holder.txtPlano.setText("PLANO " + exigido);
+
+            holder.txtEndereco.setOnClickListener(v -> {
+                android.net.Uri uri = (loja.getLatitude() != 0 && loja.getLongitude() != 0)
+                        ? android.net.Uri.parse("geo:" + loja.getLatitude() + "," + loja.getLongitude()
+                        + "?q=" + loja.getLatitude() + "," + loja.getLongitude() + "(" + android.net.Uri.encode(loja.getNome()) + ")")
+                        : android.net.Uri.parse("geo:0,0?q=" + android.net.Uri.encode(loja.getNome() + ", " + loja.getEndereco()));
+                Intent mapIntent = new Intent(Intent.ACTION_VIEW, uri);
+                startActivity(mapIntent);
+            });
 
             boolean permitido = nivelPlano(planoAtivo) >= nivelPlano(exigido);
 

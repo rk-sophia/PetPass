@@ -13,19 +13,21 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:paddingTop="10dp"
             android:text="Escolha o Plano do Pet"
             android:textColor="@color/branco_suave"
             android:textSize="22sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="6dp" />
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:paddingTop="10dp"
             android:text="Cada pet possui sua própria assinatura e benefícios."
             android:textColor="@color/lilas_claro"
-            android:textSize="14sp"
-            android:layout_marginBottom="20dp" />
+            android:textSize="14sp" />
 
         <!-- PLANO SILVER -->
         <LinearLayout

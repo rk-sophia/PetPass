@@ -9,28 +9,31 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:paddingTop="10dp"
         android:text="Painel Gerente do Pet Shop"
         android:textColor="@color/amarelo_luz"
         android:textSize="20sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="16dp" />
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/txtAgendamentosGerente"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="534dp"
+        android:layout_marginBottom="16dp"
         android:layout_weight="1"
         android:background="@color/roxo_escuro_card"
         android:padding="14dp"
+        android:paddingTop="10dp"
         android:text="Carregando atendimentos da loja..."
-        android:textColor="@color/branco_suave"
-        android:layout_marginBottom="16dp" />
+        android:textColor="@color/branco_suave" />
 
     <Button
         android:id="@+id/btnSairGerente"
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:backgroundTint="@color/roxo_eletrico"
+        android:paddingTop="10dp"
         android:text="SAIR"
         android:textColor="@color/branco_suave" />
 
