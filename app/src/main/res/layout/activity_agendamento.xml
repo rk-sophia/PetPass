@@ -8,70 +8,71 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingTop="100sp">
 
         <TextView
             android:id="@+id/txtTituloLojaAgendamento"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
             android:text="Agendar em Pet Spa"
             android:textColor="@color/branco_suave"
             android:textSize="22sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="16dp" />
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
             android:text="1. Escolha o serviço:"
-            android:textColor="@color/lilas_claro"
-            android:layout_marginBottom="6dp" />
+            android:textColor="@color/lilas_claro" />
 
         <Spinner
             android:id="@+id/spnServicoAgendamento"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:background="@color/off_white"
-            android:layout_marginBottom="16dp" />
+            android:layout_marginBottom="16dp"
+            android:background="@color/off_white" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
             android:text="2. Escolha a data:"
-            android:textColor="@color/lilas_claro"
-            android:layout_marginBottom="6dp" />
+            android:textColor="@color/lilas_claro" />
 
         <Button
             android:id="@+id/btnEscolherData"
             android:layout_width="match_parent"
             android:layout_height="48dp"
+            android:layout_marginBottom="16dp"
             android:backgroundTint="@color/roxo_escuro_card"
             android:text="SELECIONAR DATA"
-            android:textColor="@color/branco_suave"
-            android:layout_marginBottom="16dp" />
+            android:textColor="@color/branco_suave" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
             android:text="3. Horário disponível na loja:"
-            android:textColor="@color/lilas_claro"
-            android:layout_marginBottom="6dp" />
+            android:textColor="@color/lilas_claro" />
 
         <Spinner
             android:id="@+id/spnHorarioAgendamento"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:background="@color/off_white"
-            android:layout_marginBottom="16dp" />
+            android:layout_marginBottom="16dp"
+            android:background="@color/off_white" />
 
         <CheckBox
             android:id="@+id/chkAdicionarAgenda"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
             android:checked="true"
             android:text="Adicionar lembrete na agenda pessoal do celular"
-            android:textColor="@color/branco_suave"
-            android:layout_marginBottom="24dp" />
+            android:textColor="@color/branco_suave" />
 
         <Button
             android:id="@+id/btnConfirmarAgendamento"

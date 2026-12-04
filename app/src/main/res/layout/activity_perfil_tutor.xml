@@ -13,69 +13,76 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:paddingTop="20dp"
             android:text="Meu Perfil &amp; Pets"
             android:textColor="@color/branco_suave"
             android:textSize="22sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="16dp" />
+            android:textStyle="bold" />
 
         <EditText
             android:id="@+id/edtNomePerfil"
             android:layout_width="match_parent"
             android:layout_height="50dp"
+            android:layout_marginBottom="12dp"
             android:background="@color/roxo_escuro_card"
             android:hint="Nome Completo"
             android:padding="12dp"
+            android:paddingTop="20dp"
             android:textColor="@color/branco_suave"
-            android:textColorHint="@color/cinza_suave"
-            android:layout_marginBottom="12dp" />
+            android:textColorHint="@color/cinza_suave" />
 
         <EditText
             android:id="@+id/edtEnderecoPerfil"
             android:layout_width="match_parent"
             android:layout_height="50dp"
+            android:layout_marginBottom="16dp"
             android:background="@color/roxo_escuro_card"
             android:hint="Endereço"
             android:padding="12dp"
+            android:paddingTop="20dp"
             android:textColor="@color/branco_suave"
-            android:textColorHint="@color/cinza_suave"
-            android:layout_marginBottom="16dp" />
+            android:textColorHint="@color/cinza_suave" />
 
         <Button
             android:id="@+id/btnSalvarPerfil"
             android:layout_width="match_parent"
             android:layout_height="48dp"
+            android:layout_marginBottom="24dp"
             android:backgroundTint="@color/roxo_neon"
+            android:paddingTop="5dp"
             android:text="ATUALIZAR DADOS"
             android:textColor="@color/branco_suave"
-            android:textStyle="bold"
-            android:layout_marginBottom="24dp" />
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:paddingTop="20dp"
             android:text="Meus Pets e Assinaturas:"
             android:textColor="@color/amarelo_luz"
             android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp" />
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/txtListaPetsPerfil"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
             android:background="@color/roxo_escuro_card"
             android:padding="14dp"
+            android:paddingTop="20dp"
             android:text="Carregando pets..."
             android:textColor="@color/branco_suave"
-            android:textSize="14sp"
-            android:layout_marginBottom="16dp" />
+            android:textSize="14sp" />
 
         <Button
             android:id="@+id/btnAdicionarNovoPet"
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:backgroundTint="@color/dourado_original"
+            android:paddingTop="5dp"
             android:text="+ CADASTRAR OUTRO PET"
             android:textColor="@color/roxo_profundo_bg"
             android:textStyle="bold" />

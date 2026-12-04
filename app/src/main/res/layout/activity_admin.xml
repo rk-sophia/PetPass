@@ -8,53 +8,140 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="30dp"
         android:orientation="vertical">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Painel Administrador (Segurança)"
+            android:layout_marginBottom="14dp"
+            android:text="Painel Administrador"
             android:textColor="@color/dourado_original"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="16dp" />
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/txtRelatorioAdmin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
             android:background="@color/roxo_escuro_card"
             android:padding="14dp"
             android:text="Carregando métricas..."
+            android:textColor="@color/branco_suave" />
+
+        <!-- CADASTRO DE NOVO PET SHOP -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:text="Cadastrar Novo Pet Shop Parceiro"
+            android:textColor="@color/amarelo_luz"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edtNomeNovoPetshop"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="10dp"
+            android:background="@color/roxo_escuro_card"
+            android:hint="Nome do Pet Shop"
+            android:padding="12dp"
             android:textColor="@color/branco_suave"
-            android:layout_marginBottom="20dp" />
+            android:textColorHint="@color/cinza_suave" />
+
+        <AutoCompleteTextView
+            android:id="@+id/edtEnderecoNovoPetshop"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="10dp"
+            android:background="@color/roxo_escuro_card"
+            android:hint="Digite o endereço para ver sugestões..."
+            android:padding="12dp"
+            android:textColor="@color/branco_suave"
+            android:textColorHint="@color/cinza_suave" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Suspender / Banir Usuário por E-mail:"
+            android:layout_marginBottom="4dp"
+            android:text="Plano Mínimo Exigido:"
             android:textColor="@color/lilas_claro"
-            android:layout_marginBottom="6dp" />
+            android:textSize="13sp" />
+
+        <Spinner
+            android:id="@+id/spnPlanoNovoPetshop"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="10dp"
+            android:background="@color/off_white" />
+
+        <EditText
+            android:id="@+id/edtServicosNovoPetshop"
+            android:layout_width="match_parent"
+            android:layout_height="85dp"
+            android:layout_marginBottom="12dp"
+            android:background="@color/roxo_escuro_card"
+            android:hint="Serviços separados por vírgula (Ex: Banho, Tosa, Spa)"
+            android:padding="12dp"
+            android:textColor="@color/branco_suave"
+            android:textColorHint="@color/cinza_suave" />
+
+        <Button
+            android:id="@+id/btnSalvarNovoPetshop"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="24dp"
+            android:backgroundTint="@color/roxo_neon"
+            android:text="CADASTRAR PET SHOP"
+            android:textColor="@color/branco_suave"
+            android:textStyle="bold" />
+
+        <!-- LISTA DE LUGARES CADASTRADOS PARA VISUALIZAR E EDITAR -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:text="Lugares Cadastrados (Toque para editar)"
+            android:textColor="@color/amarelo_luz"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/containerListaPetshopsAdmin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:orientation="vertical" />
+
+        <!-- BANIMENTO / SEGURANÇA -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:text="Suspender Usuário por E-mail:"
+            android:textColor="@color/lilas_claro" />
 
         <EditText
             android:id="@+id/edtEmailBanir"
             android:layout_width="match_parent"
             android:layout_height="48dp"
+            android:layout_marginBottom="10dp"
             android:background="@color/roxo_escuro_card"
             android:hint="E-mail da conta"
             android:padding="12dp"
             android:textColor="@color/branco_suave"
-            android:textColorHint="@color/cinza_suave"
-            android:layout_marginBottom="10dp" />
+            android:textColorHint="@color/cinza_suave" />
 
         <Button
             android:id="@+id/btnBanirUsuario"
             android:layout_width="match_parent"
             android:layout_height="48dp"
+            android:layout_marginBottom="20dp"
             android:backgroundTint="@color/dourado_queimado"
             android:text="BANIR / SUSPENDER CONTA"
-            android:textColor="@color/branco_suave"
-            android:layout_marginBottom="24dp" />
+            android:textColor="@color/branco_suave" />
 
         <Button
             android:id="@+id/btnSairAdmin"

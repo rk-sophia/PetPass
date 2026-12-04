@@ -2,67 +2,67 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/roxo_profundo_bg"
+    android:background="#fff"
     android:gravity="center"
     android:orientation="vertical"
     android:padding="24dp">
 
     <ImageView
         android:id="@+id/imgLogo"
-        android:layout_width="140dp"
-        android:layout_height="140dp"
+        android:layout_width="220dp"
+        android:layout_height="187dp"
         android:layout_marginBottom="16dp"
         android:src="@drawable/logo" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
         android:text="Bem-vindo ao PetPass"
-        android:textColor="@color/branco_suave"
+        android:textColor="@color/roxo_base"
         android:textSize="22sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="24dp"/>
+        android:textStyle="bold" />
 
     <EditText
         android:id="@+id/edtEmailLogin"
         android:layout_width="match_parent"
         android:layout_height="50dp"
+        android:layout_marginBottom="12dp"
         android:background="@color/roxo_escuro_card"
         android:hint="E-mail"
         android:inputType="textEmailAddress"
         android:padding="12dp"
         android:textColor="@color/branco_suave"
-        android:textColorHint="@color/cinza_suave"
-        android:layout_marginBottom="12dp"/>
+        android:textColorHint="@color/cinza_suave" />
 
     <EditText
         android:id="@+id/edtSenhaLogin"
         android:layout_width="match_parent"
         android:layout_height="50dp"
+        android:layout_marginBottom="20dp"
         android:background="@color/roxo_escuro_card"
         android:hint="Senha"
         android:inputType="textPassword"
         android:padding="12dp"
         android:textColor="@color/branco_suave"
-        android:textColorHint="@color/cinza_suave"
-        android:layout_marginBottom="20dp"/>
+        android:textColorHint="@color/cinza_suave" />
 
     <Button
         android:id="@+id/btnEntrar"
         android:layout_width="match_parent"
         android:layout_height="52dp"
+        android:layout_marginBottom="12dp"
         android:backgroundTint="@color/roxo_neon"
         android:text="ENTRAR"
         android:textColor="@color/branco_suave"
-        android:textStyle="bold"
-        android:layout_marginBottom="12dp"/>
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/txtIrParaCadastro"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:padding="8dp"
         android:text="Não tem conta? Cadastre-se aqui"
-        android:textColor="@color/lilas_claro"
-        android:padding="8dp"/>
+        android:textColor="@color/roxo_acento" />
 
 </LinearLayout>
