@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
@@ -12,6 +15,7 @@
         android:label="PetPass"
         android:roundIcon="@drawable/logo"
         android:supportsRtl="true"
+        android:usesCleartextTraffic="${petpassCleartextTraffic}"
         android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
 
         <activity
@@ -32,6 +36,7 @@
         <activity android:name=".AgendamentoActivity" />
         <activity android:name=".PerfilTutorActivity" />
         <activity android:name=".LeitorQrCheckinActivity" />
+        <activity android:name=".voucher.VoucherActivity" android:exported="false" />
         <activity android:name=".AdminActivity" />
         <activity android:name=".GerentePetshopActivity" />
 

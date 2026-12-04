@@ -5,14 +5,12 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.activity.result.ActivityResultLauncher;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.journeyapps.barcodescanner.ScanContract;
-import com.journeyapps.barcodescanner.ScanOptions;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -22,23 +20,22 @@ public class LeitorQrCheckinActivity extends AppCompatActivity {
     private String agendamentoId, petId, uid;
     private FirebaseFirestore db;
 
-    private final ActivityResultLauncher<ScanOptions> barcodeLauncher = registerForActivityResult(
-            new ScanContract(),
-            result -> {
-                if (result.getContents() != null) {
-                    validarCheckinNoBanco(result.getContents());
-                } else {
-                    Toast.makeText(this, "Leitura cancelada.", Toast.LENGTH_SHORT).show();
-                }
-            });
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_leitor_qr);
+        CheckinScanner scanner = new CheckinScanner(this, R.string.checkin_scan_prompt, false,
+                this::validarCheckinNoBanco,
+                message -> Toast.makeText(this, message, Toast.LENGTH_LONG).show());
 
         db = FirebaseFirestore.getInstance();
-        uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        FirebaseUser tutor = FirebaseAuth.getInstance().getCurrentUser();
+        if (tutor == null) {
+            Toast.makeText(this, R.string.voucher_session_expired, Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+        uid = tutor.getUid();
         agendamentoId = getIntent().getStringExtra("AGENDAMENTO_ID");
         petId = getIntent().getStringExtra("PET_ID");
 
@@ -46,13 +43,7 @@ public class LeitorQrCheckinActivity extends AppCompatActivity {
         EditText edtManual = findViewById(R.id.edtCodigoManualQr);
         Button btnManual = findViewById(R.id.btnValidarCodigoManual);
 
-        btnCamera.setOnClickListener(v -> {
-            ScanOptions options = new ScanOptions();
-            options.setPrompt("Escaneie o QR Code do Pet Shop");
-            options.setBeepEnabled(true);
-            options.setOrientationLocked(false);
-            barcodeLauncher.launch(options);
-        });
+        btnCamera.setOnClickListener(v -> scanner.open());
 
         btnManual.setOnClickListener(v -> {
             String codigo = edtManual.getText().toString().trim();

@@ -16,10 +16,12 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
 import com.petpass.tutor.models.Pet;
+import com.petpass.tutor.voucher.VoucherActivity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -48,7 +50,13 @@ public class HomeActivity extends AppCompatActivity {
 
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
-        uid = mAuth.getCurrentUser().getUid();
+        FirebaseUser tutor = mAuth.getCurrentUser();
+        if (tutor == null) {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
+        uid = tutor.getUid();
 
         inicializarComponentes();
         carregarDadosTutor();
@@ -170,6 +178,9 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void configurarEventos() {
+        findViewById(R.id.btnResgatarVoucher).setOnClickListener(
+                v -> startActivity(new Intent(this, VoucherActivity.class)));
+
         spnSeletorPet.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {

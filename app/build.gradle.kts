@@ -1,8 +1,26 @@
+import java.net.URI
 import org.gradle.kotlin.dsl.implementation
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
+}
+
+// Use -PpetpassApiBaseUrl=http://IP:3000 para testar em um aparelho físico.
+val debugApiUrl = providers.gradleProperty("petpassApiBaseUrl")
+    .orElse("http://10.0.2.2:3000").get()
+// Ao distribuir, configure -PpetpassReleaseApiBaseUrl=https://DOMINIO.
+val releaseApiUrl = providers.gradleProperty("petpassReleaseApiBaseUrl").orElse("").get()
+
+fun apiUrlLiteral(value: String, allowHttp: Boolean): String {
+    if (value.isEmpty()) return "\"\""
+    val uri = URI(value)
+    require(uri.host != null && (uri.scheme == "https" || (allowHttp && uri.scheme == "http"))
+            && uri.userInfo == null && uri.query == null && uri.fragment == null
+            && (uri.rawPath.isEmpty() || uri.rawPath == "/")) {
+        "Configure a origem da API sem caminho, parâmetros ou credenciais. O release exige HTTPS."
+    }
+    return "\"" + uri.toASCIIString().trimEnd('/') + "/\""
 }
 
 android {
@@ -19,8 +37,18 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     buildTypes {
+        debug {
+            manifestPlaceholders["petpassCleartextTraffic"] = "true"
+            buildConfigField("String", "PETPASS_API_BASE_URL", apiUrlLiteral(debugApiUrl, true))
+        }
         release {
+            manifestPlaceholders["petpassCleartextTraffic"] = "false"
+            buildConfigField("String", "PETPASS_API_BASE_URL", apiUrlLiteral(releaseApiUrl, false))
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -60,6 +88,7 @@ implementation(libs.activity.ktx)
     implementation(libs.recyclerview)
 
     testImplementation(libs.junit)
+    testImplementation("com.squareup.okhttp3:mockwebserver:3.14.9")
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
 }

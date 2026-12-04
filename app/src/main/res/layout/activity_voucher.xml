@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/voucherRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/roxo_profundo_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:accessibilityHeading="true"
+            android:text="@string/voucher_title"
+            android:textColor="@color/branco_suave"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/voucherEntry"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/voucherScan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/roxo_neon"
+                android:text="@string/voucher_scan"
+                android:textColor="@color/branco_suave" />
+
+            <Button
+                android:id="@+id/voucherManual"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/roxo_eletrico"
+                android:text="@string/voucher_manual"
+                android:textColor="@color/branco_suave" />
+
+            <LinearLayout
+                android:id="@+id/voucherManualEntry"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <EditText
+                    android:id="@+id/voucherCode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/roxo_escuro_card"
+                    android:hint="@string/voucher_code_hint"
+                    android:imeOptions="actionDone"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLines="1"
+                    android:minHeight="48dp"
+                    android:padding="12dp"
+                    android:textColor="@color/branco_suave"
+                    android:textColorHint="@color/lilas_claro" />
+
+                <Button
+                    android:id="@+id/voucherReviewManual"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:backgroundTint="@color/roxo_eletrico"
+                    android:text="@string/voucher_review"
+                    android:textColor="@color/branco_suave" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/voucherReview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/voucherPreview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="@color/branco_suave"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/voucherConfirm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/roxo_neon"
+                android:text="@string/voucher_confirm"
+                android:textColor="@color/branco_suave" />
+
+            <Button
+                android:id="@+id/voucherAnother"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/roxo_eletrico"
+                android:text="@string/voucher_another"
+                android:textColor="@color/branco_suave" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/voucherMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:accessibilityLiveRegion="polite"
+            android:textColor="@color/lilas_claro"
+            android:textSize="16sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

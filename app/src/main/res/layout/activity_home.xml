@@ -95,6 +95,15 @@
                     android:textSize="14sp" />
             </LinearLayout>
 
+            <Button
+                android:id="@+id/btnResgatarVoucher"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:backgroundTint="@color/roxo_eletrico"
+                android:text="@string/voucher_title"
+                android:textColor="@color/branco_suave" />
+
             <!-- CARD 1: PRÓXIMO AGENDAMENTO & CHECK-IN -->
             <LinearLayout
                 android:id="@+id/cardProximoAgendamento"
