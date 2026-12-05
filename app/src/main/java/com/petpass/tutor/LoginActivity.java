@@ -13,14 +13,17 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.petpass.tutor.voucher.PortalPlanStatus;
+import com.petpass.tutor.voucher.PortalPlans;
 
 public class LoginActivity extends AppCompatActivity {
 
     private EditText edtEmail, edtSenha;
     private Button btnEntrar;
-    private TextView txtCadastro;
+    private TextView txtCadastro, statusLogin;
     private FirebaseAuth mAuth;
     private FirebaseFirestore db;
+    private final PortalPlans portalPlans = new PortalPlans();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,6 +37,7 @@ public class LoginActivity extends AppCompatActivity {
         edtSenha = findViewById(R.id.edtSenhaLogin);
         btnEntrar = findViewById(R.id.btnEntrar);
         txtCadastro = findViewById(R.id.txtIrParaCadastro);
+        statusLogin = findViewById(R.id.txtStatusLogin);
 
         // Persistência de Sessão: Se já estiver logado e verificado, redireciona direto
         FirebaseUser currentUser = mAuth.getCurrentUser();
@@ -50,10 +54,12 @@ public class LoginActivity extends AppCompatActivity {
         String senha = edtSenha.getText().toString().trim();
 
         if (email.isEmpty() || senha.isEmpty()) {
-            Toast.makeText(this, "Preencha e-mail e senha.", Toast.LENGTH_SHORT).show();
+            if (email.isEmpty()) edtEmail.setError("Informe seu e-mail.");
+            if (senha.isEmpty()) edtSenha.setError("Informe sua senha.");
             return;
         }
 
+        mostrarStatusLogin("Entrando…", true);
         mAuth.signInWithEmailAndPassword(email, senha)
                 .addOnSuccessListener(authResult -> {
                     FirebaseUser user = authResult.getUser();
@@ -63,14 +69,24 @@ public class LoginActivity extends AppCompatActivity {
                             if (user.isEmailVerified()) {
                                 verificarPerfilERedirecionar(user.getUid());
                             } else {
+                                mostrarStatusLogin("", false);
                                 exibirDialogo2FA(user);
                             }
-                        });
+                        }).addOnFailureListener(e ->
+                                mostrarStatusLogin("Não foi possível verificar a conta. Confira a conexão.", false));
+                    } else {
+                        mostrarStatusLogin("Não foi possível abrir a sessão. Tente novamente.", false);
                     }
                 })
                 .addOnFailureListener(e ->
-                        Toast.makeText(this, "Erro no login: " + e.getMessage(), Toast.LENGTH_LONG).show()
-                );
+                        mostrarStatusLogin("Não foi possível entrar. Confira seu e-mail, senha e conexão.", false));
+    }
+
+    private void mostrarStatusLogin(String mensagem, boolean enviando) {
+        btnEntrar.setEnabled(!enviando);
+        statusLogin.setText(mensagem);
+        statusLogin.setTextColor(getColor(enviando ? R.color.lilas_claro : R.color.petpass_erro));
+        statusLogin.setVisibility(mensagem.isEmpty() ? android.view.View.GONE : android.view.View.VISIBLE);
     }
 
     private void exibirDialogo2FA(FirebaseUser user) {
@@ -101,12 +117,16 @@ public class LoginActivity extends AppCompatActivity {
     private void verificarPerfilERedirecionar(String uid) {
         db.collection("usuarios").document(uid).get()
                 .addOnSuccessListener(doc -> {
-                    if (!doc.exists()) return;
+                    if (!doc.exists()) {
+                        verificarPerfilPortal(uid);
+                        return;
+                    }
 
                     Boolean banido = doc.getBoolean("banido");
                     if (banido != null && banido) {
                         Toast.makeText(this, "Conta suspensa por violação dos termos.", Toast.LENGTH_LONG).show();
                         mAuth.signOut();
+                        mostrarStatusLogin("", false);
                         return;
                     }
 
@@ -130,8 +150,25 @@ public class LoginActivity extends AppCompatActivity {
                                         startActivity(new Intent(this, HomeActivity.class));
                                     }
                                     finish();
-                                });
+                                }).addOnFailureListener(e ->
+                                        mostrarStatusLogin("Não foi possível consultar seus pets. Tente novamente.", false));
                     }
-                });
+                }).addOnFailureListener(e ->
+                        mostrarStatusLogin("Não foi possível carregar seu perfil. Tente novamente.", false));
+    }
+
+    private void verificarPerfilPortal(String uid) {
+        mostrarStatusLogin("Consultando seu cadastro no portal…", true);
+        portalPlans.checkTutor(result -> {
+            FirebaseUser user = mAuth.getCurrentUser();
+            if (isFinishing() || isDestroyed() || user == null || !uid.equals(user.getUid())) return;
+            if (result.error != null) {
+                mostrarStatusLogin(PortalPlanStatus.error(this, result, R.string.login_portal_profile_error)
+                        .toString(), false);
+                return;
+            }
+            startActivity(new Intent(this, HomeActivity.class));
+            finish();
+        });
     }
 }

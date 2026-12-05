@@ -43,7 +43,10 @@ public class CadastroTutorActivity extends AppCompatActivity {
         String endereco = edtEndereco.getText().toString().trim();
 
         if (nome.isEmpty() || email.isEmpty() || senha.length() < 6 || endereco.isEmpty()) {
-            Toast.makeText(this, "Preencha todos os campos corretamente.", Toast.LENGTH_SHORT).show();
+            if (nome.isEmpty()) edtNome.setError("Informe seu nome.");
+            if (email.isEmpty()) edtEmail.setError("Informe seu e-mail.");
+            if (senha.length() < 6) edtSenha.setError("Use pelo menos 6 caracteres.");
+            if (endereco.isEmpty()) edtEndereco.setError("Informe seu endereço.");
             return;
         }
 

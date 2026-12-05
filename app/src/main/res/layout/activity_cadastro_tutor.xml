@@ -1,80 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/roxo_profundo_bg"
-    android:padding="24dp">
+    android:background="@color/roxo_base"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:padding="@dimen/petpass_gutter">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Criar Conta PetPass"
-            android:textColor="@color/branco_suave"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="20dp"/>
+            android:orientation="vertical"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_max="@dimen/petpass_form_width">
 
-        <EditText
-            android:id="@+id/edtNomeCadastro"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@color/roxo_escuro_card"
-            android:hint="Nome Completo"
-            android:inputType="textPersonName"
-            android:padding="12dp"
-            android:textColor="@color/branco_suave"
-            android:textColorHint="@color/cinza_suave"
-            android:layout_marginBottom="12dp"/>
+            <TextView style="@style/PetPass.Titulo" android:text="Criar conta" />
 
-        <EditText
-            android:id="@+id/edtEmailCadastro"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@color/roxo_escuro_card"
-            android:hint="E-mail (para 2FA)"
-            android:inputType="textEmailAddress"
-            android:padding="12dp"
-            android:textColor="@color/branco_suave"
-            android:textColorHint="@color/cinza_suave"
-            android:layout_marginBottom="12dp"/>
+            <TextView style="@style/PetPass.Rotulo"
+                android:labelFor="@+id/edtNomeCadastro" android:text="Nome completo" />
+            <EditText
+                android:id="@id/edtNomeCadastro"
+                style="@style/PetPass.Campo"
+                android:inputType="textPersonName"
+                android:autofillHints="name" />
 
-        <EditText
-            android:id="@+id/edtSenhaCadastro"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@color/roxo_escuro_card"
-            android:hint="Senha (mínimo 6 caracteres)"
-            android:inputType="textPassword"
-            android:padding="12dp"
-            android:textColor="@color/branco_suave"
-            android:textColorHint="@color/cinza_suave"
-            android:layout_marginBottom="12dp"/>
+            <TextView style="@style/PetPass.Rotulo"
+                android:labelFor="@+id/edtEmailCadastro" android:text="E-mail" />
+            <EditText
+                android:id="@id/edtEmailCadastro"
+                style="@style/PetPass.Campo"
+                android:inputType="textEmailAddress"
+                android:autofillHints="emailAddress"
+                android:hint="voce@exemplo.com" />
 
-        <EditText
-            android:id="@+id/edtEnderecoCadastro"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@color/roxo_escuro_card"
-            android:hint="Endereço Completo / CEP"
-            android:inputType="textPostalAddress"
-            android:padding="12dp"
-            android:textColor="@color/branco_suave"
-            android:textColorHint="@color/cinza_suave"
-            android:layout_marginBottom="24dp"/>
+            <TextView style="@style/PetPass.Rotulo"
+                android:labelFor="@+id/edtSenhaCadastro" android:text="Senha" />
+            <EditText
+                android:id="@id/edtSenhaCadastro"
+                style="@style/PetPass.Campo"
+                android:inputType="textPassword"
+                android:autofillHints="newPassword" />
 
-        <Button
-            android:id="@+id/btnSalvarTutor"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:backgroundTint="@color/roxo_neon"
-            android:text="CADASTRAR E VALIDAR E-MAIL"
-            android:textColor="@color/branco_suave"
-            android:textStyle="bold"/>
+            <TextView style="@style/PetPass.Rotulo"
+                android:labelFor="@+id/edtEnderecoCadastro" android:text="Endereço" />
+            <EditText
+                android:id="@id/edtEnderecoCadastro"
+                style="@style/PetPass.Campo"
+                android:inputType="textPostalAddress" />
 
-    </LinearLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSalvarTutor"
+                style="@style/PetPass.Botao"
+                android:text="Cadastrar e validar e-mail" />
+
+
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

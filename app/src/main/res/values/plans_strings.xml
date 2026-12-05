@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_portal_profile_error">Não foi possível carregar seu perfil no portal. Tente novamente.</string>
+    <string name="plans_title">Planos</string>
+    <string name="plans_home_link">Confira os serviços e as cotas de cada plano.</string>
+    <string name="plans_refresh">Atualizar planos</string>
+    <string name="plans_loading">Consultando planos…</string>
+    <string name="plans_status_loading">Consultando plano…</string>
+    <string name="plans_status_none">Sem plano</string>
+    <string name="plans_status_inactive">Plano inativo</string>
+    <string name="plans_status_active">Plano ativo</string>
+    <string name="plans_status_requested">Adesão solicitada</string>
+    <string name="plans_status_waiting_for_store">A loja precisa ativar o plano.</string>
+    <string name="plans_status_with_quota">%1$s · %2$d de %3$d vouchers disponíveis no mês</string>
+    <string name="plans_catalog_empty">Nenhum plano disponível.</string>
+    <string name="plans_protocol_error">Não foi possível consultar os planos. Tente novamente.</string>
+    <string name="plans_status_error">Não foi possível consultar a situação do plano. Tente novamente.</string>
+    <string name="plans_request">Solicitar adesão na loja</string>
+    <string name="plans_choose_store">Escolha uma loja credenciada</string>
+    <string name="plans_review_request">Confirme sua solicitação</string>
+    <string name="plans_store_info">Combine os detalhes da adesão diretamente com a loja.</string>
+    <string name="plans_plan_selected">Plano: %1$s</string>
+    <string name="plans_store_selected">Unidade: %1$s</string>
+    <string name="plans_loading_stores">Consultando lojas…</string>
+    <string name="plans_stores_empty">Nenhuma loja credenciada disponível.</string>
+    <string name="plans_stores_error">Não foi possível carregar as lojas. Tente novamente.</string>
+    <string name="plans_stores_retry">Recarregar lojas</string>
+    <string name="plans_stores_previous">Anterior</string>
+    <string name="plans_stores_next">Próxima</string>
+    <string name="plans_store_change">Escolher outra loja</string>
+    <string name="plans_store_unavailable">A unidade ficou indisponível. Escolha outra loja.</string>
+    <string name="plans_submit">Enviar solicitação</string>
+    <string name="plans_submitting">Enviando solicitação…</string>
+    <string name="plans_cancel_request">Voltar aos planos</string>
+    <string name="plans_enrollment_uncertain">Não foi possível confirmar a adesão. Atualize a situação do plano ou tente novamente com a mesma loja.</string>
+    <string name="plans_enrollment_exists">Já existe uma adesão para esta conta. Atualize a situação do plano.</string>
+    <plurals name="plans_monthly_quota">
+        <item quantity="one">%d voucher por mês</item>
+        <item quantity="other">%d vouchers por mês</item>
+    </plurals>
+</resources>

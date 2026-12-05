@@ -21,6 +21,8 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
 import com.petpass.tutor.models.Pet;
+import com.petpass.tutor.voucher.PortalPlanStatus;
+import com.petpass.tutor.voucher.PortalPlans;
 import com.petpass.tutor.voucher.VoucherActivity;
 
 import java.util.ArrayList;
@@ -42,6 +44,10 @@ public class HomeActivity extends AppCompatActivity {
     private List<Pet> listaPets = new ArrayList<>();
     private Pet petSelecionado;
     private String agendamentoAtivoId = null;
+    private final PortalPlans portalPlans = new PortalPlans();
+    private int planRequest;
+    private TextView planDetails;
+    private String portalPlanCode;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,6 +73,7 @@ public class HomeActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (uid != null) atualizarPlano();
         if (petSelecionado != null) {
             atualizarDashboardDoPet(petSelecionado);
         }
@@ -75,6 +82,7 @@ public class HomeActivity extends AppCompatActivity {
     private void inicializarComponentes() {
         txtSaudacao = findViewById(R.id.txtSaudacaoTutor);
         txtBadgePlano = findViewById(R.id.txtBadgePlano);
+        planDetails = findViewById(R.id.homePlanDetails);
         spnSeletorPet = findViewById(R.id.spnSeletorPetHome);
         txtStatusAgendamento = findViewById(R.id.txtStatusAgendamento);
         txtNomePetshop = findViewById(R.id.txtNomePetshopAgendado);
@@ -120,16 +128,24 @@ public class HomeActivity extends AppCompatActivity {
 
                     if (!listaPets.isEmpty()) {
                         ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                                this, android.R.layout.simple_spinner_dropdown_item, nomesPets);
+                                this, R.layout.item_seletor_pet, nomesPets);
+                        adapter.setDropDownViewResource(R.layout.item_opcao_pet);
                         spnSeletorPet.setAdapter(adapter);
                     }
                 });
     }
 
-    private void atualizarDashboardDoPet(Pet pet) {
-        String plano = pet.getPlanoAtivo() != null ? pet.getPlanoAtivo() : "NENHUM";
-        txtBadgePlano.setText("NENHUM".equals(plano) ? "SEM PLANO" : "PLANO " + plano);
+    private void atualizarPlano() {
+        int request = ++planRequest;
+        planDetails.setText(R.string.plans_status_loading);
+        portalPlans.current(result -> {
+            if (request != planRequest || isFinishing() || isDestroyed()) return;
+            planDetails.setText(PortalPlanStatus.display(this, result));
+            portalPlanCode = result.value != null && result.value.active() ? result.value.planoCodigo : null;
+        });
+    }
 
+    private void atualizarDashboardDoPet(Pet pet) {
         int checkins = pet.getCheckinsRealizados();
         txtQtdCheckins.setText(String.valueOf(checkins));
         if (checkins >= 10) {
@@ -159,7 +175,7 @@ public class HomeActivity extends AppCompatActivity {
                         txtNomePetshop.setText(shopNome);
                         txtDetalhesServico.setText(servico + " • " + pet.getNome());
                         txtStatusAgendamento.setText(dataTexto);
-                        btnAcaoPrincipal.setText("FAZER CHECK-IN (LER QR CODE)");
+                        btnAcaoPrincipal.setText("Fazer check-in");
 
                         if (dataMillis != null) {
                             long diff = dataMillis - System.currentTimeMillis();
@@ -172,7 +188,7 @@ public class HomeActivity extends AppCompatActivity {
                         txtStatusAgendamento.setText("Sem reserva");
                         txtNomePetshop.setText("Nenhum horário agendado");
                         txtDetalhesServico.setText("Toque em buscar para agendar o cuidado do seu pet");
-                        btnAcaoPrincipal.setText("AGENDAR SERVIÇO AGORA");
+                        btnAcaoPrincipal.setText("Agendar serviço");
                     }
                 });
     }
@@ -245,14 +261,11 @@ public class HomeActivity extends AppCompatActivity {
         Intent i = new Intent(this, BuscaPetshopsActivity.class);
         i.putExtra("PET_ID", petSelecionado.getPetId());
         i.putExtra("PET_NOME", petSelecionado.getNome());
-        i.putExtra("PLANO_ATIVO", petSelecionado.getPlanoAtivo());
+        i.putExtra("PLANO_ATIVO", portalPlanCode != null ? portalPlanCode : petSelecionado.getPlanoAtivo());
         startActivity(i);
     }
 
     private void abrirTelaPlanos() {
-        if (petSelecionado == null) return;
-        Intent i = new Intent(this, PlanosActivity.class);
-        i.putExtra("PET_ID", petSelecionado.getPetId());
-        startActivity(i);
+        startActivity(new Intent(this, PlanosActivity.class));
     }
 }

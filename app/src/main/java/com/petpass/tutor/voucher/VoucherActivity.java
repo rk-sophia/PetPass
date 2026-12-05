@@ -26,6 +26,9 @@ public final class VoucherActivity extends AppCompatActivity {
     private TextView preview, message;
     private Button confirm, another;
     private boolean manualOpen;
+    private final PortalPlans portalPlans = new PortalPlans();
+    private TextView planStatus;
+    private int planRequest;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,6 +50,7 @@ public final class VoucherActivity extends AppCompatActivity {
         code = findViewById(R.id.voucherCode);
         preview = findViewById(R.id.voucherPreview);
         message = findViewById(R.id.voucherMessage);
+        planStatus = findViewById(R.id.voucherPlanStatus);
         confirm = findViewById(R.id.voucherConfirm);
         another = findViewById(R.id.voucherAnother);
 
@@ -95,15 +99,33 @@ public final class VoucherActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        refreshPlan();
+    }
+
+    private void refreshPlan() {
+        int request = ++planRequest;
+        planStatus.setText(R.string.plans_status_loading);
+        portalPlans.current(result -> {
+            if (request == planRequest && !isFinishing() && !isDestroyed()) {
+                planStatus.setText(PortalPlanStatus.display(this, result));
+            }
+        });
+    }
+
+    @Override
     protected void onSaveInstanceState(Bundle outState) {
         outState.putBoolean(MANUAL_OPEN, manualOpen);
         super.onSaveInstanceState(outState);
     }
 
     private void reset() {
+        boolean hadReceipt = flow.state().receipt != null;
         manualOpen = false;
         code.setText("");
         flow.discard();
+        if (hadReceipt) refreshPlan();
     }
 
     private void hideKeyboard() {
@@ -115,6 +137,7 @@ public final class VoucherActivity extends AppCompatActivity {
         boolean reviewing = state.code != null;
         boolean hasReceipt = state.receipt != null;
         entry.setVisibility(reviewing || hasReceipt ? View.GONE : View.VISIBLE);
+        planStatus.setVisibility(hasReceipt ? View.GONE : View.VISIBLE);
         manualEntry.setVisibility(manualOpen ? View.VISIBLE : View.GONE);
         review.setVisibility(reviewing || hasReceipt ? View.VISIBLE : View.GONE);
         confirm.setVisibility(reviewing ? View.VISIBLE : View.GONE);

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/enrollmentPanel"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone">
+
+    <TextView
+        android:id="@+id/enrollmentTitle"
+        style="@style/PetPass.Titulo"
+        android:text="@string/plans_choose_store" />
+
+    <TextView
+        style="@style/PetPass.Rotulo"
+        android:text="@string/plans_store_info" />
+
+    <TextView
+        android:id="@+id/enrollmentPlan"
+        style="@style/PetPass.Rotulo" />
+
+    <TextView
+        android:id="@+id/enrollmentMessage"
+        style="@style/PetPass.Rotulo"
+        android:accessibilityLiveRegion="polite"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/enrollmentUnits"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/enrollmentPrevious"
+        style="@style/PetPass.Botao.Secundario"
+        android:text="@string/plans_stores_previous"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/enrollmentNext"
+        style="@style/PetPass.Botao.Secundario"
+        android:text="@string/plans_stores_next"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/enrollmentRetry"
+        style="@style/PetPass.Botao.Secundario"
+        android:text="@string/plans_stores_retry"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/enrollmentStore"
+        style="@style/PetPass.Rotulo"
+        android:accessibilityLiveRegion="polite"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/enrollmentSubmit"
+        style="@style/PetPass.Botao"
+        android:text="@string/plans_submit"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/enrollmentChange"
+        style="@style/PetPass.Botao.Secundario"
+        android:text="@string/plans_store_change"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/enrollmentCancel"
+        style="@style/PetPass.Botao.Secundario"
+        android:text="@string/plans_cancel_request" />
+</LinearLayout>

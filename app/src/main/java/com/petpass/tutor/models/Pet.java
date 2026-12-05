@@ -1,5 +1,7 @@
 package com.petpass.tutor.models;
 
+import java.util.Map;
+
 public class Pet {
     private String petId;
     private String nome;
@@ -7,7 +9,7 @@ public class Pet {
     private String raca;
     private String porte;   // Apenas para Cachorro
     private String idade;
-    private String planoAtivo; // "NENHUM", "SILVER", "GOLD", "PLATINUM"
+    private String planoAtivo = "NENHUM"; // Campo dos registros anteriores à adesão pelo portal.
     private String tokenPagamento; // Conformidade PCI-DSS / LGPD
     private int checkinsRealizados;
 
@@ -20,8 +22,12 @@ public class Pet {
         this.raca = raca;
         this.porte = porte;
         this.idade = idade;
-        this.planoAtivo = "NENHUM";
         this.checkinsRealizados = 0;
+    }
+
+    public Map<String, Object> dadosCadastro() {
+        return Map.of("petId", petId, "nome", nome, "especie", especie, "raca", raca,
+                "porte", porte, "idade", idade, "checkinsRealizados", checkinsRealizados);
     }
 
     // Getters e Setters

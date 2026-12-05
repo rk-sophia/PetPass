@@ -3,7 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/roxo_profundo_bg">
+    android:fitsSystemWindows="true"
+    android:background="@color/roxo_base">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -15,7 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="@dimen/petpass_gutter">
 
             <!-- CABEÇALHO PETPASS: Saudação + Seletor de Pet + Plano -->
             <LinearLayout
@@ -42,8 +43,12 @@
                     <Spinner
                         android:id="@+id/spnSeletorPetHome"
                         android:layout_width="wrap_content"
-                        android:layout_height="36dp"
-                        android:backgroundTint="@color/branco_suave" />
+                        android:layout_height="48dp"
+                        android:spinnerMode="dropdown"
+                        android:background="@drawable/petpass_seletor"
+                        android:popupBackground="@drawable/petpass_campo"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="40dp" />
                 </LinearLayout>
 
                 <TextView
@@ -53,21 +58,29 @@
                     android:background="@drawable/bg_pill_plano"
                     android:paddingHorizontal="14dp"
                     android:paddingVertical="6dp"
-                    android:text="PLANO GOLD"
+                    android:text="@string/plans_title"
                     android:textColor="@color/roxo_profundo_bg"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <ImageButton
                     android:id="@+id/btnSairApp"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_marginStart="8dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="Sair"
                     android:src="@android:drawable/ic_lock_power_off"
                     app:tint="@color/rosa_pastelo" />
             </LinearLayout>
+
+            <TextView
+                android:id="@+id/homePlanDetails"
+                style="@style/PetPass.Rotulo"
+                android:layout_marginTop="0dp"
+                android:layout_marginBottom="16dp"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/plans_status_loading" />
 
             <!-- BARRA DE BUSCA RÁPIDA -->
             <LinearLayout
@@ -95,14 +108,11 @@
                     android:textSize="14sp" />
             </LinearLayout>
 
-            <Button
+            <com.google.android.material.button.MaterialButton
+                style="@style/PetPass.Botao"
                 android:id="@+id/btnResgatarVoucher"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:backgroundTint="@color/roxo_eletrico"
-                android:text="@string/voucher_title"
-                android:textColor="@color/branco_suave" />
+                android:text="@string/voucher_title" />
 
             <!-- CARD 1: PRÓXIMO AGENDAMENTO & CHECK-IN -->
             <LinearLayout
@@ -133,7 +143,7 @@
                         android:id="@+id/txtStatusAgendamento"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Hoje • 14:30"
+                        android:text="Sem reserva"
                         android:textColor="@color/lilas_claro"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -158,14 +168,10 @@
                     android:textSize="13sp"
                     android:layout_marginBottom="14dp" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
+                    style="@style/PetPass.Botao.Secundario"
                     android:id="@+id/btnAcaoPrincipalCard"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:backgroundTint="@color/roxo_neon"
-                    android:text="FAZER CHECK-IN (LER QR CODE)"
-                    android:textColor="@color/branco_suave"
-                    android:textStyle="bold" />
+                    android:text="Buscar agendamento" />
             </LinearLayout>
 
             <!-- CARD 2: RANKING & CHECK-INS REALIZADOS -->
@@ -336,7 +342,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Desbloqueie Pet Shops Premium ✨"
+                    android:text="@string/plans_title"
                     android:textColor="@color/dourado_claro"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -345,7 +351,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Conheça os planos Silver, Gold e Platinum com banhos ilimitados e descontos progressivos."
+                    android:text="@string/plans_home_link"
                     android:textColor="@color/off_white"
                     android:textSize="13sp" />
             </LinearLayout>

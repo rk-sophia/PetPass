@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/bg_card_petpass"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/planName"
+        style="@style/PetPass.Rotulo"
+        android:layout_marginTop="0dp"
+        android:accessibilityHeading="true"
+        android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/planLimit"
+        style="@style/PetPass.Rotulo"
+        android:layout_marginTop="0dp"
+        android:textColor="@color/lilas_claro" />
+
+    <TextView
+        android:id="@+id/planServices"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/branco_suave"
+        android:textSize="15sp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/planRequest"
+        style="@style/PetPass.Botao"
+        android:text="@string/plans_request"
+        android:visibility="gone" />
+</LinearLayout>

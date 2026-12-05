@@ -2,6 +2,7 @@ package com.petpass.tutor.voucher;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
+import com.petpass.tutor.BuildConfig;
 
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
@@ -60,11 +61,21 @@ final class VoucherApi implements VoucherRedemption.Client {
 
     private final Gson gson = new Gson();
     private final Session session;
+    private final Retrofit retrofit;
     private final Routes routes;
+
+    private static final class Production {
+        static final VoucherApi API = new VoucherApi(BuildConfig.PETPASS_API_BASE_URL,
+                VoucherViewModel::getFirebaseToken);
+    }
+
+    static VoucherApi production() {
+        return Production.API;
+    }
 
     VoucherApi(String baseUrl, Session session) {
         this.session = session;
-        routes = baseUrl.isEmpty() ? null : new Retrofit.Builder()
+        retrofit = baseUrl.isEmpty() ? null : new Retrofit.Builder()
                 .baseUrl(baseUrl)
                 .client(new OkHttpClient.Builder()
                         .callTimeout(20, TimeUnit.SECONDS)
@@ -72,21 +83,29 @@ final class VoucherApi implements VoucherRedemption.Client {
                         .followRedirects(false)
                         .build())
                 .addConverterFactory(GsonConverterFactory.create(gson))
-                .build()
-                .create(Routes.class);
+                .build();
+        routes = routes(Routes.class);
+    }
+
+    <T> T routes(Class<T> type) {
+        return retrofit == null ? null : retrofit.create(type);
+    }
+
+    void withTutor(Consumer<String> success, Consumer<Error> failure) {
+        if (routes == null) {
+            failure.accept(Error.API_NOT_CONFIGURED);
+            return;
+        }
+        session.getToken(token -> verifyAccount("Bearer " + token, success, failure), failure);
     }
 
     @Override
     public void redeem(VoucherCode code, Consumer<VoucherResult> callback) {
-        if (routes == null) {
-            callback.accept(VoucherResult.failure(Error.API_NOT_CONFIGURED));
-            return;
-        }
-        session.getToken(token -> verifyAccount("Bearer " + token, code, callback),
+        withTutor(bearer -> postRedemption(bearer, code, callback),
                 error -> callback.accept(VoucherResult.failure(error)));
     }
 
-    private void verifyAccount(String bearer, VoucherCode code, Consumer<VoucherResult> callback) {
+    private void verifyAccount(String bearer, Consumer<String> success, Consumer<Error> failure) {
         enqueue(routes.me(bearer), response -> {
             Account account = response.body();
             Error restriction;
@@ -96,12 +115,11 @@ final class VoucherApi implements VoucherRedemption.Client {
                 restriction = account == null ? Error.INVALID_RESPONSE : account.restriction();
             }
             if (restriction != null) {
-                callback.accept(VoucherResult.failure(restriction));
+                failure.accept(restriction);
             } else {
-                postRedemption(bearer, code, callback);
+                success.accept(bearer);
             }
-        }, failure -> callback.accept(VoucherResult.failure(
-                failure instanceof IOException ? Error.NETWORK_ERROR : Error.INVALID_RESPONSE)));
+        }, cause -> failure.accept(readFailure(cause)));
     }
 
     private void postRedemption(String bearer, VoucherCode code, Consumer<VoucherResult> callback) {
@@ -116,8 +134,8 @@ final class VoucherApi implements VoucherRedemption.Client {
         }, failure -> callback.accept(VoucherResult.failure(Error.REDEMPTION_UNCERTAIN)));
     }
 
-    private RequestBody singleUseBody(VoucherCode code) {
-        RequestBody json = RequestBody.create(MediaType.get("application/json"), gson.toJson(code));
+    RequestBody singleUseBody(Object payload) {
+        RequestBody json = RequestBody.create(MediaType.get("application/json"), gson.toJson(payload));
         // Impede também que o OkHttp repita um POST após 503 com Retry-After: 0.
         return new RequestBody() {
             @Override public MediaType contentType() { return json.contentType(); }
@@ -127,7 +145,11 @@ final class VoucherApi implements VoucherRedemption.Client {
         };
     }
 
-    private static <T> void enqueue(Call<T> call, Consumer<Response<T>> response,
+    static Error readFailure(Throwable cause) {
+        return cause instanceof IOException ? Error.NETWORK_ERROR : Error.INVALID_RESPONSE;
+    }
+
+    static <T> void enqueue(Call<T> call, Consumer<Response<T>> response,
             Consumer<Throwable> failure) {
         call.enqueue(new Callback<T>() {
             @Override
@@ -142,7 +164,7 @@ final class VoucherApi implements VoucherRedemption.Client {
         });
     }
 
-    private Error error(Response<?> response, boolean posted) {
+    Error error(Response<?> response, boolean posted) {
         Problem problem = null;
         try (ResponseBody body = response.errorBody()) {
             if (body != null && response.code() < 500) {
@@ -161,6 +183,7 @@ final class VoucherApi implements VoucherRedemption.Client {
                 case "CHECKIN_CANCELLED": return Error.CHECKIN_CANCELLED;
                 case "VOUCHER_ALREADY_USED": return Error.VOUCHER_ALREADY_USED;
                 case "SUBSCRIPTION_REQUIRED": return Error.SUBSCRIPTION_REQUIRED;
+                case "SUBSCRIPTION_ALREADY_ACTIVE": return Error.SUBSCRIPTION_ALREADY_ACTIVE;
                 case "SERVICE_NOT_INCLUDED": return Error.SERVICE_NOT_INCLUDED;
                 case "QUOTA_EXHAUSTED": return Error.QUOTA_EXHAUSTED;
                 case "PLAN_NOT_FOUND": return Error.PLAN_NOT_FOUND;

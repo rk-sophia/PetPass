@@ -7,14 +7,13 @@ import androidx.lifecycle.ViewModel;
 import com.google.firebase.FirebaseNetworkException;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
-import com.petpass.tutor.BuildConfig;
 
 import java.util.function.Consumer;
 
 public final class VoucherViewModel extends ViewModel {
     private final MutableLiveData<VoucherRedemption.State> state = new MutableLiveData<>();
     private final VoucherRedemption flow = new VoucherRedemption(
-            new VoucherApi(BuildConfig.PETPASS_API_BASE_URL, VoucherViewModel::getFirebaseToken),
+            VoucherApi.production(),
             state::setValue);
 
     public VoucherViewModel() {
@@ -29,7 +28,7 @@ public final class VoucherViewModel extends ViewModel {
         return flow;
     }
 
-    private static void getFirebaseToken(Consumer<String> success, Consumer<VoucherResult.Error> failure) {
+    static void getFirebaseToken(Consumer<String> success, Consumer<VoucherResult.Error> failure) {
         FirebaseAuth auth = FirebaseAuth.getInstance();
         FirebaseUser user = auth.getCurrentUser();
         if (user == null) {
