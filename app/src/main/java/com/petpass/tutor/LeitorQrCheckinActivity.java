@@ -125,5 +125,18 @@ public class LeitorQrCheckinActivity extends AppCompatActivity {
                 .addOnFailureListener(e ->
                         Toast.makeText(this, "Erro ao validar QR Code: " + e.getMessage(), Toast.LENGTH_LONG).show()
                 );
+        db.collection("agendamentos").document(agendamentoId)
+                .update(dadosCheckin)
+                .addOnSuccessListener(aVoid -> {
+                    if (petId != null && !petId.isEmpty()) {
+                        db.collection("usuarios").document(uid).collection("pets").document(petId)
+                                .update("checkinsRealizados", FieldValue.increment(1));
+                    }
+                    Toast.makeText(this, "Check-in concluído! Serviço liberado.", Toast.LENGTH_LONG).show();
+                    finish();
+                })
+                .addOnFailureListener(e ->
+                        Toast.makeText(this, "Erro ao validar QR Code: " + e.getMessage(), Toast.LENGTH_LONG).show()
+                );
     }
 }

@@ -29,6 +29,7 @@ public class HomeActivity extends AppCompatActivity {
     private TextView txtSaudacao, txtBadgePlano, txtStatusAgendamento, txtNomePetshop, txtDetalhesServico, txtQtdCheckins, txtNivelRanking;
     private Spinner spnSeletorPet;
     private Button btnAcaoPrincipal;
+    private Button btnMeusAgendamentos;
     private ImageButton btnSair;
     private LinearLayout btnBuscaPetshops, bannerUpgrade, cardCatBanho, cardCatTosa, cardCatBrindes;
     private BottomNavigationView bottomNav;
@@ -54,6 +55,8 @@ public class HomeActivity extends AppCompatActivity {
         carregarDadosTutor();
         carregarPetsDoTutor();
         configurarEventos();
+        btnMeusAgendamentos = findViewById(R.id.btnMeusAgendamentos);
+        btnMeusAgendamentos.setOnClickListener(v -> abrirListaAgendamentos());
     }
 
     @Override
@@ -122,43 +125,70 @@ public class HomeActivity extends AppCompatActivity {
         String plano = pet.getPlanoAtivo() != null ? pet.getPlanoAtivo() : "NENHUM";
         txtBadgePlano.setText("NENHUM".equals(plano) ? "SEM PLANO" : "PLANO " + plano);
 
-        int checkins = pet.getCheckinsRealizados();
-        txtQtdCheckins.setText(String.valueOf(checkins));
-        if (checkins >= 10) {
-            txtNivelRanking.setText("Nível: Pet VIP Ouro 🏆");
-        } else if (checkins >= 4) {
-            txtNivelRanking.setText("Nível: Pet Frequente ⭐");
-        } else {
-            txtNivelRanking.setText("Nível: Pet Iniciante 🐾");
-        }
+//        int checkins = pet.getCheckinsRealizados();
+//        txtQtdCheckins.setText(String.valueOf(checkins));
+//        if (checkins >= 10) {
+//            txtNivelRanking.setText("Nível: Pet VIP Ouro 🏆");
+//        } else if (checkins >= 4) {
+//            txtNivelRanking.setText("Nível: Pet Frequente ⭐");
+//        } else {
+//            txtNivelRanking.setText("Nível: Pet Iniciante 🐾");
+//        }
+
+        // Atualiza o contador de Ranking & Frequência buscando os check-ins concluídos
+        db.collection("agendamentos")
+                .whereEqualTo("tutorUid", uid)
+                .whereEqualTo("status", "CONCLUIDO")
+                .get()
+                .addOnSuccessListener(snapConcluidos -> {
+                    int totalCheckins = snapConcluidos.size();
+                    txtQtdCheckins.setText(String.valueOf(totalCheckins));
+
+                    if (totalCheckins >= 10) {
+                        txtNivelRanking.setText("Nível: Pet VIP 🌟");
+                    } else if (totalCheckins >= 5) {
+                        txtNivelRanking.setText("Nível: Pet Explorador 🚀");
+                    } else if (totalCheckins >= 1) {
+                        txtNivelRanking.setText("Nível: Pet Frequente 🐾");
+                    } else {
+                        txtNivelRanking.setText("Nível: Pet Iniciante 🐾");
+                    }
+                });
 
         db.collection("agendamentos")
                 .whereEqualTo("tutorUid", uid)
-                .whereEqualTo("petId", pet.getPetId())
                 .whereEqualTo("status", "AGENDADO")
-                .orderBy("dataHoraMillis", Query.Direction.ASCENDING)
-                .limit(1)
                 .get()
                 .addOnSuccessListener(snap -> {
                     if (!snap.isEmpty()) {
-                        DocumentSnapshot ag = snap.getDocuments().get(0);
-                        agendamentoAtivoId = ag.getId();
-                        String shopNome = ag.getString("petshopNome");
-                        String servico = ag.getString("servico");
-                        String dataTexto = ag.getString("dataHoraTexto");
-                        Long dataMillis = ag.getLong("dataHoraMillis");
+                        DocumentSnapshot agSelecionado = null;
 
-                        txtNomePetshop.setText(shopNome);
-                        txtDetalhesServico.setText(servico + " • " + pet.getNome());
-                        txtStatusAgendamento.setText(dataTexto);
-                        btnAcaoPrincipal.setText("FAZER CHECK-IN (LER QR CODE)");
-
-                        if (dataMillis != null) {
-                            long diff = dataMillis - System.currentTimeMillis();
-                            if (diff > 0 && diff <= 7200000) {
-                                Toast.makeText(this, "Lembrete: Horário próximo em " + shopNome + "!", Toast.LENGTH_LONG).show();
+                        // Tenta achar um agendamento específico do pet selecionado no Spinner
+                        for (DocumentSnapshot doc : snap.getDocuments()) {
+                            String docPetId = doc.getString("petId");
+                            String docPetNome = doc.getString("petNome");
+                            if ((pet.getPetId() != null && pet.getPetId().equals(docPetId)) ||
+                                    (pet.getNome() != null && pet.getNome().equalsIgnoreCase(docPetNome))) {
+                                agSelecionado = doc;
+                                break;
                             }
                         }
+
+                        // Se não achou pelo ID/nome do pet (ex: agendamentos antigos sem petId), pega o primeiro ativo
+                        if (agSelecionado == null) {
+                            agSelecionado = snap.getDocuments().get(0);
+                        }
+
+                        agendamentoAtivoId = agSelecionado.getId();
+                        String shopNome = agSelecionado.getString("petshopNome");
+                        String servico = agSelecionado.getString("servico");
+                        String dataHora = agSelecionado.getString("dataHoraTexto");
+                        String nomePetAg = agSelecionado.getString("petNome");
+
+                        txtNomePetshop.setText(shopNome != null ? shopNome : "Pet Shop Agendado");
+                        txtDetalhesServico.setText((servico != null ? servico : "Serviço") + " • " + (nomePetAg != null ? nomePetAg : pet.getNome()));
+                        txtStatusAgendamento.setText("📅 " + (dataHora != null ? dataHora : "Agendado"));
+                        btnAcaoPrincipal.setText("FAZER CHECK-IN (LER QR CODE)");
                     } else {
                         agendamentoAtivoId = null;
                         txtStatusAgendamento.setText("Sem reserva");
@@ -167,6 +197,41 @@ public class HomeActivity extends AppCompatActivity {
                         btnAcaoPrincipal.setText("AGENDAR SERVIÇO AGORA");
                     }
                 });
+//        db.collection("agendamentos")
+//                .whereEqualTo("tutorUid", uid)
+//                .whereEqualTo("petId", pet.getPetId())
+//                .whereEqualTo("status", "AGENDADO")
+//                .orderBy("dataHoraMillis", Query.Direction.ASCENDING)
+//                .limit(1)
+//                .get()
+//                .addOnSuccessListener(snap -> {
+//                    if (!snap.isEmpty()) {
+//                        DocumentSnapshot ag = snap.getDocuments().get(0);
+//                        agendamentoAtivoId = ag.getId();
+//                        String shopNome = ag.getString("petshopNome");
+//                        String servico = ag.getString("servico");
+//                        String dataTexto = ag.getString("dataHoraTexto");
+//                        Long dataMillis = ag.getLong("dataHoraMillis");
+//
+//                        txtNomePetshop.setText(shopNome);
+//                        txtDetalhesServico.setText(servico + " • " + pet.getNome());
+//                        txtStatusAgendamento.setText(dataTexto);
+//                        btnAcaoPrincipal.setText("FAZER CHECK-IN (LER QR CODE)");
+//
+//                        if (dataMillis != null) {
+//                            long diff = dataMillis - System.currentTimeMillis();
+//                            if (diff > 0 && diff <= 7200000) {
+//                                Toast.makeText(this, "Lembrete: Horário próximo em " + shopNome + "!", Toast.LENGTH_LONG).show();
+//                            }
+//                        }
+//                    } else {
+//                        agendamentoAtivoId = null;
+//                        txtStatusAgendamento.setText("Sem reserva");
+//                        txtNomePetshop.setText("Nenhum horário agendado");
+//                        txtDetalhesServico.setText("Toque em buscar para agendar o cuidado do seu pet");
+//                        btnAcaoPrincipal.setText("AGENDAR SERVIÇO AGORA");
+//                    }
+//                });
     }
 
     private void configurarEventos() {
@@ -243,5 +308,73 @@ public class HomeActivity extends AppCompatActivity {
         Intent i = new Intent(this, PlanosActivity.class);
         i.putExtra("PET_ID", petSelecionado.getPetId());
         startActivity(i);
+    }
+
+    private void abrirListaAgendamentos() {
+        db.collection("agendamentos")
+                .whereEqualTo("tutorUid", uid)
+                .whereEqualTo("status", "AGENDADO")
+                .get()
+                .addOnSuccessListener(snap -> {
+                    if (snap.isEmpty()) {
+                        Toast.makeText(this, "Você não possui agendamentos marcados no momento.", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    java.util.List<DocumentSnapshot> listaDocs = snap.getDocuments();
+                    String[] itensExibicao = new String[listaDocs.size()];
+
+                    for (int i = 0; i < listaDocs.size(); i++) {
+                        DocumentSnapshot doc = listaDocs.get(i);
+                        String pet = doc.getString("petNome");
+                        String loja = doc.getString("petshopNome");
+                        String servico = doc.getString("servico");
+                        String dataHora = doc.getString("dataHoraTexto");
+
+                        itensExibicao[i] = "🐾 " + (pet != null ? pet : "Pet") +
+                                " • " + (loja != null ? loja : "Pet Shop") +
+                                "\n📅 " + (servico != null ? servico : "Serviço") +
+                                " (" + (dataHora != null ? dataHora : "Agendado") + ")";
+                    }
+
+                    new androidx.appcompat.app.AlertDialog.Builder(this)
+                            .setTitle("Agendamentos Marcados (toque para cancelar)")
+                            .setItems(itensExibicao, (dialog, which) -> {
+                                DocumentSnapshot selecionado = listaDocs.get(which);
+                                confirmarCancelamentoAgendamento(selecionado);
+                            })
+                            .setNegativeButton("Fechar", null)
+                            .show();
+                })
+                .addOnFailureListener(e ->
+                        Toast.makeText(this, "Erro ao carregar agendamentos: " + e.getMessage(), Toast.LENGTH_SHORT).show()
+                );
+    }
+
+    private void confirmarCancelamentoAgendamento(DocumentSnapshot agendamentoDoc) {
+        String pet = agendamentoDoc.getString("petNome");
+        String loja = agendamentoDoc.getString("petshopNome");
+        String dataHora = agendamentoDoc.getString("dataHoraTexto");
+
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Cancelar Agendamento?")
+                .setMessage("Deseja cancelar o horário de " + (pet != null ? pet : "seu pet") +
+                        " em " + (loja != null ? loja : "Pet Shop") +
+                        " (" + (dataHora != null ? dataHora : "") + ")?")
+                .setPositiveButton("Sim, Cancelar", (dialog, which) -> {
+                    db.collection("agendamentos").document(agendamentoDoc.getId())
+                            .update("status", "CANCELADO")
+                            .addOnSuccessListener(aVoid -> {
+                                Toast.makeText(this, "Agendamento cancelado com sucesso.", Toast.LENGTH_SHORT).show();
+                                if (petSelecionado != null) {
+                                    atualizarDashboardDoPet(petSelecionado);
+                                }
+                            })
+                            .addOnFailureListener(e ->
+                                    Toast.makeText(this, "Erro ao cancelar: " + e.getMessage(), Toast.LENGTH_SHORT).show()
+                            );
+                })
+                .setNegativeButton("Voltar", null)
+                .show();
     }
 }
